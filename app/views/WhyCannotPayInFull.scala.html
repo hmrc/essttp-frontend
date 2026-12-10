@@ -108,6 +108,8 @@
     checkboxItems.headOption.flatMap(_.id).getOrElse("Error no id")
 }
 
+
+
 @layout(pageTitle = Some(title), hasErrors = form.hasErrors, showBackLink = true) {
 
     @if(form.errors.nonEmpty) {
@@ -121,21 +123,32 @@
                 title = Text(Messages.`There is a problem`.show))
         )
     }
-    <h1 class = govuk-heading-l>@title</h1>
+
 
     @formWithCSRF(action = routes.WhyCannotPayInFullController.whyCannotPayInFullSubmit) {
+
         @govukCheckboxes(
-          Checkboxes(
-            idPrefix = Some(key),
-            name = s"$key[]",
-            hint = Some(Hint(content = Text(Messages.WhyCannotPayInFull.`Select all that apply`.show))),
-            items = checkboxItems,
-            attributes = Map("id" -> key),
-            errorMessage = form.error(key).map(e => ErrorMessage.errorMessageWithDefaultStringsTranslated(content = Text(e.message)))
-          )
+            Checkboxes(
+                idPrefix = Some(key),
+                name = s"$key[]",
+                fieldset =  Some(Fieldset(
+                    legend = Some(Legend(
+                        content = Text(Messages.WhyCannotPayInFull.`Tell us why you cannot pay in full`.show),
+                        classes = "govuk-fieldset__legend--l",
+                        isPageHeading = true
+                    )),
+                )),
+                hint  = Some(Hint(content = Text(Messages.WhyCannotPayInFull.`Select all that apply`.show))),
+                items = checkboxItems,
+                attributes = Map("id" -> key),
+                errorMessage = form.error(key).map(e => ErrorMessage.errorMessageWithDefaultStringsTranslated(content = Text(e.message)))
+            )
         )
 
         @govukButton(Button(content = Text(Messages.continue.show), attributes = Map("id" -> "continue")))
     }
+
+
+
 
 }
