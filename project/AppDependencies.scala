@@ -2,7 +2,7 @@ import sbt.*
 
 object AppDependencies {
 
-  val bootstrapVersion = "10.9.0"
+  val bootstrapVersion = "10.10.0"
 
   val compile: Seq[ModuleID] = Seq(
     // format: OFF
@@ -24,7 +24,7 @@ object AppDependencies {
     "org.jsoup"               %  "jsoup"                   % "1.24.1",
     "uk.gov.hmrc"             %% "bootstrap-test-play-30"  % bootstrapVersion,
     "org.scalacheck"          %% "scalacheck"              % "1.20.0",
-    "org.wiremock"            %  "wiremock-standalone"     % "3.13.2"
+    "org.wiremock"            %  "wiremock-standalone"     % "3.13.3"
   // format: ON
   ).map(_ % Test)
 }
