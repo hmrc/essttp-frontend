@@ -2313,6 +2313,11 @@ object Messages {
       welsh = "Y Warant Debyd Uniongyrchol"
     )
 
+    val `The Direct Debit Logo`: Message = Message(
+      english = "Direct Debit logo",
+      welsh = "Logo Debyd Uniongyrchol"
+    )
+
     val `This Guarantee is offered...` : Message = Message(
       english =
         "This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits.",
